@@ -85,7 +85,8 @@ export default function AgencyLoads() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: async ({ id, ...updates }: Partial<AgencyLoad> & { id: string }) => {
+    // Margin is worked out by the database from the two rates, so it is never sent back.
+    mutationFn: async ({ id, margin: _margin, ...updates }: Partial<AgencyLoad> & { id: string }) => {
       const { error } = await supabase.from('agency_loads').update(updates).eq('id', id);
       if (error) throw error;
     },
@@ -107,7 +108,12 @@ export default function AgencyLoads() {
 
   const openDialog = (load?: AgencyLoad) => {
     setEditingLoad(load || null);
-    setFormData(load || { status: 'pending' });
+    if (load) {
+      const { margin: _margin, ...editable } = load;
+      setFormData(editable);
+    } else {
+      setFormData({ status: 'pending' });
+    }
     setDialogOpen(true);
   };
 
