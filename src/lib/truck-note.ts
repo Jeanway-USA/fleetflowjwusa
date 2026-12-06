@@ -10,8 +10,8 @@
  * It is an allocation for the money views. The real installments are posted to the loan ledger (truck_loan_payments) on the
  * Trucks page and counted from there by the Profit & loss tab; nothing here writes to the ledger or to expenses.
  *
- * Not counted twice: if "Truck Payment" expenses are already recorded in the period (a payment entered or imported as an
- * expense), those recorded amounts are shown and the allocation is not added on top.
+ * It is a planned fixed cost, kept apart from expense records. Expense rows are never taken to be this payment: a
+ * Landstar repair-loan installment can arrive typed "Truck Payment", and treating it as the note hid the real one.
  */
 
 export const WEEKS_PER_YEAR = 52;
@@ -24,12 +24,6 @@ export interface NoteTruck {
   monthly_payment?: number | string | null;
   loan_balance?: number | string | null;
   loan_start_date?: string | null;
-}
-
-export interface RecordedPayment {
-  expense_type: string;
-  amount: number | string | null;
-  expense_date?: string | null;
 }
 
 const num = (v: unknown) => Number(v) || 0;
@@ -50,7 +44,7 @@ export function unitsWithNote(trucks: NoteTruck[], periodEndIso: string): NoteTr
   });
 }
 
-export type NoteSource = 'allocated' | 'recorded' | 'none';
+export type NoteSource = 'allocated' | 'none';
 
 export interface TruckNote {
   /** Dollars carried by the period (positive; shown as a deduction). */
@@ -72,18 +66,9 @@ const dayCount = (startIso: string, endIso: string) => {
 /**
  * The note for a period (both dates inclusive, YYYY-MM-DD). A settlement week is 7 days, so it carries exactly one weekly share.
  */
-export function truckNoteForPeriod(trucks: NoteTruck[], startIso: string, endIso: string, recorded: RecordedPayment[] = []): TruckNote {
+export function truckNoteForPeriod(trucks: NoteTruck[], startIso: string, endIso: string): TruckNote {
   const weeks = round2(dayCount(startIso, endIso) / 7);
   const units = unitsWithNote(trucks, endIso);
-
-  const recordedTotal = round2(
-    recorded
-      .filter((e) => e.expense_type === 'Truck Payment' && (!e.expense_date || (e.expense_date >= startIso && e.expense_date <= endIso)))
-      .reduce((s, e) => s + Math.max(0, num(e.amount)), 0),
-  );
-  if (recordedTotal > 0) {
-    return { amount: recordedTotal, source: 'recorded', units: units.length, weeks, rule: 'Truck payments recorded as expenses in this period. The monthly allocation is not added on top.' };
-  }
 
   if (units.length === 0) return { amount: 0, source: 'none', units: 0, weeks, rule: '' };
 

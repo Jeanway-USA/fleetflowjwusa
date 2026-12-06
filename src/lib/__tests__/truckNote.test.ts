@@ -53,16 +53,6 @@ describe('truckNoteForPeriod', () => {
     expect(truckNoteForPeriod([truck()], '2026-10-22', '2026-11-18').amount).toBe(2400);
   });
 
-  it('shows recorded Truck Payment expenses instead of adding the allocation on top', () => {
-    const n = truckNoteForPeriod([truck()], WEEK[0], WEEK[1], [
-      { expense_type: 'Truck Payment', amount: 2600, expense_date: '2026-11-14' },
-      { expense_type: 'Fuel', amount: 500, expense_date: '2026-11-14' },
-      { expense_type: 'Truck Payment', amount: 2600, expense_date: '2026-10-05' }, // outside the week
-    ]);
-    expect(n).toMatchObject({ amount: 2600, source: 'recorded' });
-    expect(n.rule).toMatch(/not added on top/);
-  });
-
   it('is nothing when no unit owes a payment', () => {
     expect(truckNoteForPeriod([truck({ monthly_payment: null })], WEEK[0], WEEK[1])).toMatchObject({ amount: 0, source: 'none' });
     expect(truckNoteForPeriod([], WEEK[0], WEEK[1]).amount).toBe(0);

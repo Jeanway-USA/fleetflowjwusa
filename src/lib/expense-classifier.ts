@@ -47,6 +47,7 @@ const RULES: Array<{ pattern: RegExp; toType: string; group: LineGroup; reason: 
   { pattern: /renewal/i, toType: 'Licensing/Permits', group: 'cost', reason: 'A renewal fee.' },
   { pattern: /mileage\s*tax|ad\s*valorem/i, toType: 'Taxes', group: 'cost', reason: 'A mileage or ad valorem tax.' },
   { pattern: /loan\s*interest|adv\s*int\s*ded/i, toType: 'Interest', group: 'cost', reason: 'Loan interest.' },
+  { pattern: /\b(rpr?|rf)(\s*\/\s*(rpr?|rf))+\s*(cmbo|combo)\b/i, toType: 'Maintenance', group: 'cost', reason: 'A repair-loan installment (combined loans). The repair is the cost, so it counts.' },
   { pattern: /tire\s*purchase/i, toType: 'Maintenance', group: 'cost', reason: 'Tires.' },
   { pattern: /(rpr|repair|redfile|oper\s*exp).*\b(ln|loan)\b/i, toType: 'Maintenance', group: 'cost', reason: 'A repair paid for with a Landstar loan. The repair is the cost, so it counts.' },
   { pattern: /comchek\s*(contr\s*backchg|fee)/i, toType: 'Card Fee', group: 'cost', reason: 'A card fee.' },

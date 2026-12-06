@@ -127,7 +127,7 @@ export function MoneyLines({ data, isLoading, periodLabel, controls, truckNote }
         />
         {note && (
           <Line
-            label={note.source === 'recorded' ? 'Truck payments' : 'Truck payment'}
+            label="Truck payment"
             note={note.rule}
             value={note.amount}
             negative
