@@ -103,6 +103,14 @@ Deno.serve(async (req) => {
     const requiresOnboarding = typeof requires_onboarding === 'boolean' ? requires_onboarding : null;
     console.log('Inviting a user with role:', role, 'requires_onboarding:', requiresOnboarding);
 
+    // Only a plain, single, well-formed address may receive an invitation.
+    if (typeof email !== 'string' || email.length > 254 || !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(email)) {
+      return new Response(JSON.stringify({ error: 'Enter a valid email address' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     if (!email || !role) {
       return new Response(JSON.stringify({ error: 'Email and role are required' }), {
         status: 400,
@@ -145,7 +153,10 @@ Deno.serve(async (req) => {
         .select('name')
         .eq('id', orgId)
         .maybeSingle();
-      if (orgRow?.name) orgName = orgRow.name;
+      // The company name is typed by a customer. Strip anything that could be read as markup so the email
+      // template always treats it as plain text.
+      const cleanName = String(orgRow?.name ?? '').replace(/[<>\u0000-\u001f\u007f]/g, '').trim().slice(0, 120);
+      if (cleanName) orgName = cleanName;
     }
 
     // Invite links must ALWAYS point to the production custom domain,

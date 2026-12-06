@@ -186,7 +186,15 @@ Deno.serve(async (req) => {
     }
 
     const docLinks: { label: string; url: string }[] = [];
+    // Carrier packet files live in the sender's own company folder. Never sign a path outside it, whatever the
+    // document row says.
+    const packetPrefix = `${profile.org_id}/carrier-packet/`;
     for (const doc of documents) {
+      const path = typeof doc.file_path === 'string' ? doc.file_path : '';
+      if (!path.startsWith(packetPrefix) || path.includes('..') || path.includes('//')) {
+        console.error('Skipped a carrier packet document stored outside the company folder');
+        continue;
+      }
       const { data: signedData, error: signError } = await supabaseAdmin
         .storage
         .from('documents')

@@ -9450,10 +9450,19 @@ export type Database = {
       has_safety_access: { Args: { _user_id: string }; Returns: boolean }
       holds_pay_package: { Args: { _package_id: string }; Returns: boolean }
       holds_position: { Args: { _position_id: string }; Returns: boolean }
+      is_own_pay_target: {
+        Args: { _driver_id: string; _user_id: string }
+        Returns: boolean
+      }
+      is_own_payee_key: { Args: { _key: string }; Returns: boolean }
       is_owner: { Args: { _user_id: string }; Returns: boolean }
       is_super_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       my_employee_type: { Args: Record<PropertyKey, never>; Returns: string }
       parse_legacy_time: { Args: { _t: string }; Returns: string }
+      pay_run_needs_owner_approval: {
+        Args: { _run_id: string }
+        Returns: boolean
+      }
       post_due_truck_loan_payments: {
         Args: { p_today?: string; p_truck_id?: string }
         Returns: {

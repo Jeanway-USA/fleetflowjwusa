@@ -275,6 +275,9 @@ export async function approveRun(run: PayRun, userId: string | null): Promise<vo
   if (issues.length > 0) throw new Error(`${issues[0].who}: ${issues[0].message}`);
   const drift = await driftOf(items);
   if (drift.length > 0) throw new Error(`${drift[0]} Start a new run, or void this one.`);
+  // A run that pays the person approving it needs an owner. Checked first so nothing is half-approved.
+  const { data: needsOwner } = await db.rpc('pay_run_needs_owner_approval', { _run_id: run.id });
+  if (needsOwner === true) throw new Error('This pay run includes your own pay, so an owner must approve it.');
 
   const now = new Date().toISOString();
   for (const i of items) {

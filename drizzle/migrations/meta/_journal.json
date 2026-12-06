@@ -218,6 +218,13 @@
       "when": 1795386518114,
       "tag": "0030_harden_tier_reads_assignments_doc_completion",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796526758124,
+      "tag": "0031_security_fixes_invites_plan_gates_payroll_self_dealing",
+      "breakpoints": true
     }
   ]
 }
