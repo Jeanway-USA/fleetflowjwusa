@@ -66,6 +66,7 @@ const RULES: Rule[] = [
   [/trip%?\s*escrow/i, 'escrowIn'],
   [/set\s*up\s.*loan/i, 'loanProceeds'],
   [/(repair|rpr|redfile|combo|oper\s*exp).*\b(ln|loan)\b/i, 'loanProceeds', positive],
+  [/\b(rpr?|rf)(\s*\/\s*(rpr?|rf))+\s*(cmbo|combo)\b/i, 'repairLoans'],
   [/(repair|rpr|redfile|combo|oper\s*exp).*\b(ln|loan)\b/i, 'repairLoans'],
   [/^(ua|void)\s*card\s*fee|^card\s*fee|comchek\s*fee|comchek\s*contr\s*backchg/i, 'cardFees'],
   [/^(ua|void)\s*card\s*pre-?trip|card\s*pre-?trip|partial\s*final|cont\.?\s*spec\s*adv|card\s*contractor\s*pay/i, 'advances'],

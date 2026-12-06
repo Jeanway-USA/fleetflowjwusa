@@ -55,7 +55,7 @@ export function WeekMoneyHero({ data, isLoading, periodLabel, truckNote }: WeekM
       </dl>
       {note && (
         <p className="mt-2 text-[13px] text-muted-foreground">
-          <span className="font-semibold text-foreground tabular-nums">Truck {note.source === 'recorded' ? 'payments' : 'payment'} −{usd(note.amount)}</span>, taken off the profit. {note.rule}
+          <span className="font-semibold text-foreground tabular-nums">Truck payment −{usd(note.amount)}</span>, taken off the profit. {note.rule}
         </p>
       )}
       <Link to="/finance" className="mt-2 flex min-h-[44px] items-center text-sm font-medium text-primary underline-offset-4 hover:underline">

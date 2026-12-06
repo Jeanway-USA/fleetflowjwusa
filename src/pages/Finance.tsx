@@ -8,6 +8,7 @@ import { PageHeader } from '@/components/shared/PageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ThisWeekStatements } from '@/components/finance/ThisWeekStatements';
+import { allRows } from '@/lib/fetch-all';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Input } from '@/components/ui/input';
@@ -150,9 +151,10 @@ export default function Finance() {
   const { data: expenses = [], isLoading: expensesLoading } = useQuery({
     queryKey: ['expenses'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('expenses').select('*').order('expense_date', { ascending: false });
-      if (error) throw error;
-      return data;
+      // Every live row: archived expenses are not costs, and the database returns only a thousand at a time.
+      return allRows<Expense>((from, to) =>
+        supabase.from('expenses').select('*').is('deleted_at', null).order('expense_date', { ascending: false }).order('id').range(from, to),
+      );
     },
   });
 
@@ -449,7 +451,11 @@ export default function Finance() {
   const truckPaymentsTotal = filteredTruckPayments.reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
 
   const standaloneExpenses = filteredExpenses.filter((e: Expense) => !e.load_id && e.expense_type !== TRUCK_LOAN_TYPE);
-  const loadLinkedExpenses = filteredExpenses.filter((e: Expense) => e.load_id && loadIds.includes(e.load_id));
+  // A cost counts on its own date, even when its load delivered in another period: fees are often charged at pickup and
+  // the load delivers later. With one truck picked, a fee on that truck's load counts even if the row names no truck.
+  const loadLinkedExpenses = expenses.filter((e: Expense) =>
+    e.load_id && e.expense_type !== TRUCK_LOAN_TYPE && inPeriod(e.expense_date) && (selectedTruck === 'all' || e.truck_id === selectedTruck || loadIds.includes(e.load_id)),
+  );
 
   // Split into actual / advance / credit buckets
   const actualStandaloneExpenses = standaloneExpenses.filter(isActualExpense);

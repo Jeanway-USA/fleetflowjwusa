@@ -204,6 +204,7 @@ export default function ExecutiveDashboard() {
           const { data: expenses } = await supabase
             .from('expenses')
             .select('amount')
+            .is('deleted_at', null)
             .gte('expense_date', formatDate(start))
             .lte('expense_date', formatDate(end));
 
@@ -519,6 +520,7 @@ export default function ExecutiveDashboard() {
       const { data: expenses } = await supabase
         .from('expenses')
         .select('expense_type, amount')
+        .is('deleted_at', null)
         .gte('expense_date', formatDate(dateRange.start))
         .lte('expense_date', formatDate(dateRange.end));
 

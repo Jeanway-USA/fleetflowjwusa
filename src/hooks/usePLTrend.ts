@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { allRows } from '@/lib/fetch-all';
 import { supabase } from '@/integrations/supabase/client';
 import {
   format,
@@ -88,11 +89,19 @@ export function usePLTrend() {
         supabase
           .from('fleet_loads')
           .select('delivery_date, gross_revenue, truck_revenue, net_revenue, actual_miles, booked_miles, status, truck_id')
+          // Revenue counts once a load is delivered; booked and assigned loads have earned nothing yet.
+          .eq('status', 'delivered')
+          .is('deleted_at', null)
           .gte('delivery_date', horizonIso),
-        supabase
-          .from('expenses')
-          .select('expense_date, amount, expense_type, notes')
-          .gte('expense_date', trailing90Iso),
+        allRows<any>((from, to) =>
+          supabase
+            .from('expenses')
+            .select('expense_date, amount, expense_type, notes')
+            .is('deleted_at', null)
+            .gte('expense_date', trailing90Iso)
+            .order('id')
+            .range(from, to),
+        ).then((data) => ({ data })),
         supabase
           .from('driver_payroll')
           .select('driver_id, period_end, net_pay')

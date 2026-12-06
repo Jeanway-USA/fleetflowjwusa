@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { TakeHomeCard } from '@/components/finance/TakeHomeCard';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
@@ -332,6 +333,9 @@ export function PLSummaryTab({
           />
         </dl>
       </Panel>
+
+      {/* ============ Take-home: week, month, year ============ */}
+      <TakeHomeCard />
 
       {/* ============ 12-week trend ============ */}
       <Panel
