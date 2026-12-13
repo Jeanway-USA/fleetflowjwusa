@@ -19,7 +19,7 @@ export function PageHeader({ title, description, action, children }: PageHeaderP
         <h1 className="font-condensed text-[28px] leading-tight sm:text-[32px] font-bold tracking-tight">{title}</h1>
         {description && <p className="text-muted-foreground mt-0.5 text-[15px]">{description}</p>}
       </div>
-      <div className="flex w-full sm:w-auto items-center gap-2">
+      <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
         {children}
         {action && (
           <Button onClick={action.onClick} className="h-11 sm:h-10 w-full sm:w-auto">

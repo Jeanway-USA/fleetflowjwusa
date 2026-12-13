@@ -1042,7 +1042,7 @@ export default function FleetLoads() {
         <Button className="h-11 sm:h-10 w-full sm:w-auto" onClick={() => setShowRateConUpload((v) => !v)} aria-expanded={showRateConUpload}>
           <FileText className="mr-2 h-4 w-4" /> Add from rate confirmation
         </Button>
-        <Button variant="outline" className="h-11 sm:h-10" onClick={() => openDialog()}>
+        <Button variant="outline" className="h-11 sm:h-10 w-full sm:w-auto" onClick={() => openDialog()}>
           <Plus className="mr-2 h-4 w-4" /> Add by hand
         </Button>
         <Button variant="outline" className="hidden sm:inline-flex" onClick={() => bulkInputRef.current?.click()} disabled={bulkImporting}>

@@ -293,6 +293,28 @@
     padding-right: env(safe-area-inset-right);
   }
 
+  /*
+   * iPhone only: Safari gives date and time fields a width and height of their own, so they stick out of their
+   * card. Without the native styling they follow the layout like any other field; tapping still opens the picker.
+   */
+  @supports (-webkit-touch-callout: none) {
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"],
+    input[type="month"] {
+      -webkit-appearance: none;
+      appearance: none;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* Keeps an empty field as tall as a filled one, and lines the value up with other fields. */
+    input::-webkit-date-and-time-value {
+      min-height: 1.5em;
+      text-align: left;
+    }
+  }
+
   .pb-tabbar {
     padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
   }
