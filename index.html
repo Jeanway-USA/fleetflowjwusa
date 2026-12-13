@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <script>
       if (window.top !== window.self) { window.top.location = window.self.location; }
     </script>
@@ -11,9 +11,15 @@
     <title>FleetFlow TMS — Fleet Management for Owner-Operators</title>
     <meta name="description" content="All-in-one TMS for owner-operators and small fleets. Track loads, IFTA, maintenance, settlements, and driver pay in one place." />
     <meta name="author" content="JeanWay USA" />
-    <meta name="theme-color" content="#f59e0b" />
-    <!-- manifest.json intentionally not linked: project has no registered service worker in preview/dev, and the Lovable preview proxy returns 401 for /manifest.json which spams the console. -->
-    <link rel="apple-touch-icon" href="/placeholder.svg" />
+    <meta name="theme-color" content="#0A0A0A" />
+    <!-- Add to Home Screen: opens full screen as "JeanWay". use-credentials lets the preview host serve the manifest
+         to a signed-in visitor instead of answering 401. -->
+    <link rel="manifest" href="/manifest.json" crossorigin="use-credentials" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="JeanWay" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FleetFlow TMS" />

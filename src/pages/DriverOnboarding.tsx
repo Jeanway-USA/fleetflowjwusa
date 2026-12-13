@@ -1290,7 +1290,7 @@ export default function DriverOnboarding() {
       </Card>
     </div>
 
-    <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-white dark:bg-background shadow-[0_-2px_8px_-4px_rgba(0,0,0,0.08)]">
+    <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-white dark:bg-background pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_8px_-4px_rgba(0,0,0,0.08)]">
       <div className="container max-w-4xl flex items-center justify-between gap-3 py-3 px-4">
         <Button
           variant="outline"
