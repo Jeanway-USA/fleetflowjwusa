@@ -1,23 +1,31 @@
 {
-  "name": "FleetFlow TMS",
-  "short_name": "FleetFlow",
-  "description": "Transportation Management System for fleet operations",
+  "name": "JeanWay",
+  "short_name": "JeanWay",
+  "description": "JeanWay USA loads, money, trucks and drivers",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0a0a0b",
-  "theme_color": "#f59e0b",
+  "background_color": "#000000",
+  "theme_color": "#0A0A0A",
   "icons": [
     {
-      "src": "/placeholder.svg",
+      "src": "/icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/placeholder.svg",
+      "src": "/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

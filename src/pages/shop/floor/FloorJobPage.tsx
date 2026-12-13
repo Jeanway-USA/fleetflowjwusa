@@ -82,7 +82,7 @@ export default function FloorJobPage() {
       </div>
 
       {!done && (
-        <div className="fixed inset-x-0 bottom-[72px] z-20 border-t bg-background/95 px-4 py-3 backdrop-blur md:bottom-0 md:left-28">
+        <div className="fixed inset-x-0 bottom-[calc(72px+env(safe-area-inset-bottom))] z-20 border-t bg-background/95 px-4 py-3 backdrop-blur md:bottom-0 md:left-28">
           <div className="mx-auto flex max-w-4xl gap-3">
             {job.status !== 'parts_ordered' && (
               <Button variant="outline" className="h-16 flex-1 gap-2 border-warning/50 text-lg text-warning hover:bg-warning/10" onClick={() => setBlockOpen(true)}>
