@@ -284,6 +284,18 @@ Deno.serve(async (req) => {
 
     const orgId = profile.org_id;
 
+    // A disabled company can no longer read or change its files through this function.
+    const { data: orgStatus } = await supabase
+      .from('organizations')
+      .select('is_active')
+      .eq('id', orgId)
+      .maybeSingle();
+    if (!orgStatus || orgStatus.is_active === false) {
+      return new Response(JSON.stringify({ error: 'This company account is deactivated' }), {
+        status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     // Role-based authorization: mirror the storage.objects RLS policies on the
     // documents bucket. Both mutating actions (upload/delete/migrate) AND read
     // actions (download/signed-url) on org-scoped buckets must enforce role,

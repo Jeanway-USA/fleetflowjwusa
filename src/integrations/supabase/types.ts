@@ -9256,6 +9256,10 @@ export type Database = {
             Returns: string
           }
       current_org_has_feature: { Args: { _feature: string }; Returns: boolean }
+      current_org_is_active: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       deactivate_user: { Args: { _user_id: string }; Returns: undefined }
       employee_write_org: { Args: { _employee_id: string }; Returns: string }
       ensure_employee: {
@@ -9450,11 +9454,13 @@ export type Database = {
       has_safety_access: { Args: { _user_id: string }; Returns: boolean }
       holds_pay_package: { Args: { _package_id: string }; Returns: boolean }
       holds_position: { Args: { _position_id: string }; Returns: boolean }
+      is_own_deduction_payee: { Args: { _payee_id: string }; Returns: boolean }
       is_own_pay_target: {
         Args: { _driver_id: string; _user_id: string }
         Returns: boolean
       }
       is_own_payee_key: { Args: { _key: string }; Returns: boolean }
+      is_own_payroll_ledger: { Args: { _ledger_id: string }; Returns: boolean }
       is_owner: { Args: { _user_id: string }; Returns: boolean }
       is_super_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       my_employee_type: { Args: Record<PropertyKey, never>; Returns: string }

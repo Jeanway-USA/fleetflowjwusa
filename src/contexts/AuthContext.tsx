@@ -145,6 +145,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setLogoUrl(orgData.logo_url || null);
           setBannerUrl(orgData.banner_url || null);
           setHidePromotions(!!orgData.hide_promotions);
+        } else {
+          // A disabled company's record is hidden from its members, so ask the backend whether that is why.
+          const { data: stillActive } = await supabase.rpc('current_org_is_active');
+          if (!isMountedRef.current) return;
+          setOrgIsActive(stillActive !== false);
         }
       } else {
         // No org yet — reset so previous user's tenant doesn't leak through.

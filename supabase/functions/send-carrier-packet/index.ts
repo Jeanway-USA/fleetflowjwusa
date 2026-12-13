@@ -148,6 +148,19 @@ Deno.serve(async (req) => {
       });
     }
 
+    // A disabled company can no longer send its files to anyone.
+    const { data: orgStatus } = await supabaseAdmin
+      .from('organizations')
+      .select('is_active')
+      .eq('id', profile.org_id)
+      .maybeSingle();
+    if (!orgStatus || orgStatus.is_active === false) {
+      return new Response(JSON.stringify({ error: 'This company account is deactivated' }), {
+        status: 403,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     const { data: roleRow } = await supabaseAdmin
       .from('user_roles')
       .select('role')

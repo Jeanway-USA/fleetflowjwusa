@@ -199,15 +199,15 @@ Deno.serve(async (req) => {
     }
 
     // Authorization: only owners, dispatchers, or payroll admins may send invoices
-    const { data: roleRow } = await supabaseAdmin
+    const { data: roleRows } = await supabaseAdmin
       .from('user_roles')
       .select('role')
       .eq('user_id', userId)
       .eq('org_id', profile.org_id)
-      .in('role', ['owner', 'dispatcher', 'payroll_admin'])
-      .maybeSingle();
+      .in('role', ['owner', 'dispatcher', 'payroll_admin']);
+    const isOwner = (roleRows ?? []).some((r: { role: string }) => r.role === 'owner');
 
-    if (!roleRow) {
+    if (!roleRows || roleRows.length === 0) {
       return new Response(JSON.stringify({ error: 'Forbidden' }), {
         status: 403,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -229,10 +229,13 @@ Deno.serve(async (req) => {
       });
     }
 
-    // A typed-in address must be one of the company's saved contacts (or already on this load), for every role.
-    if (override_email) {
-      const typed = String(override_email).trim().toLowerCase();
-      const onLoad = typeof load.invoice_email === 'string' && load.invoice_email.trim().toLowerCase() === typed;
+    // The address an invoice goes to must be one of the company's saved contacts. Only an owner may also use an
+    // address that is already saved on this load: anyone who can edit a load can write that field, so for other
+    // roles it proves nothing.
+    const chosenRecipient = override_email || load.invoice_email;
+    if (chosenRecipient) {
+      const typed = String(chosenRecipient).trim().toLowerCase();
+      const onLoad = isOwner && typeof load.invoice_email === 'string' && load.invoice_email.trim().toLowerCase() === typed;
       if (!onLoad && !(await isKnownRecipient(supabaseAdmin, profile.org_id, typed))) {
         return new Response(JSON.stringify({ success: false, error: UNKNOWN_RECIPIENT_MESSAGE }), {
           status: 200, // answered normally so the screen can show the reason

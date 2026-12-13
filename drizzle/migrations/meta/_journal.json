@@ -225,6 +225,20 @@
       "when": 1796526758124,
       "tag": "0031_security_fixes_invites_plan_gates_payroll_self_dealing",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1797200654060,
+      "tag": "0032_security_fixes_disabled_orgs_gps_gate_payroll_self_dealing_2",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1797200687132,
+      "tag": "0033_security_fixes_policy_performance",
+      "breakpoints": true
     }
   ]
 }
